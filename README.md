@@ -1,3 +1,17 @@
+# SurgiFlow AI — Extended
+
+> **About this repository.** This is my individual extension of
+> [SurgiFlow AI](https://github.com/Shashankmore20/SurgiFlow-AI), a CS 5100 (Northeastern, Fall 2026)
+> team project by Zaiba Amla, Shashank More and Emmanuel Adjei Danso, used here with the team's
+> agreement under the MIT license. Everything up to tag `v1-team` is the team's work and results.
+> Work after that tag (stress scenarios, reliability modelling, neural RL, real road travel times and
+> the web dashboard) is my own. This is a research simulator with synthetic patients, not a clinical tool.
+
+SurgiFlow simulates a day of planned and emergency surgery across a network of hospitals
+(7 real Boston hospitals, synthetic patients) and compares methods for two decisions: which hospital
+each emergency patient goes to, and in what order surgeries happen. The team's final results
+(200 test days) are in [`docs/results.md`](docs/results.md).
+
 ## Setup
 
 We use the course conda environment (Python 3.14).
@@ -25,7 +39,6 @@ Prints a summary table and saves `results/eval_<timestamp>/` (per-day results, s
 python scripts/verify.py        # audits every method on 50 Boston days; all checks pass, fingerprint hash 947d00e4fcc8ce9a
 python scripts/make_results.py --run   # final table + figures (docs/results.md, docs/images/boston_*.png)
 ```
-
 
 ## Search methods (part 3)
 
@@ -82,7 +95,7 @@ results/               experiment outputs (not committed)
 
 ## Workflow
 
-- Never push to `main`; work on your branch and open a PR.
-- Sync with main at the start of every session: `git fetch origin && git merge origin/main`.
-- Put `Closes #N` in the PR description to close the issue.
-- Merge with "Create a merge commit" (not squash).
+- `main` holds working, tested code; new work goes on a branch (`feature/<name>`) and is merged with a pull request.
+- Run `python -m pytest -q` before every merge; all tests must pass.
+- Team results are frozen at tag `v1-team`; every new result is compared against it.
+- To pull in later fixes from the team repository: `git fetch team && git merge team/main`.
